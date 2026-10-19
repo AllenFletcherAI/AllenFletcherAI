@@ -2,86 +2,100 @@
 
 # Allen Fletcher
 
-**Machine Learning Systems & Enterprise Logistics Data Infrastructure Engineer**
+**ML Systems Engineer | Document Intelligence & Logistics Data Pipelines**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/allen-fletcher)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/AllenFletcherAI)
 [![Email](https://img.shields.io/badge/Direct-allensimeonfletcher%40gmail.com-blue?style=flat&logo=gmail&logoColor=white)](mailto:allensimeonfletcher@gmail.com)
 [![Status: Anabin H+](https://img.shields.io/badge/Academic%20Parity-Anabin%20H%2B%20%7C%20Consecutive%20Master-success?style=flat)]()
-[![Location Target: Germany](https://img.shields.io/badge/Target%20Location-Germany%20%7C%20Immediate%20Relocation-blue?style=flat)]()
+[![Location Target: Germany](https://img.shields.io/badge/Target%20Location-Germany%20%7C%20Relocating-blue?style=flat)]()
 
 </div>
 
 ---
 
-## ⚡ Executive Focus
+## ⚡ Focus & Engineering Approach
 
-Machine Learning Systems Engineer specializing in high-throughput document extraction pipelines, deterministic freight reconciliation services, and decoupled enterprise ERP/TMS integration for European logistics and global supply chain networks. Engineering production-grade pipelines bridging legacy transport infrastructure with autonomous multimodal computer vision and real-time customs compliance engines.
+ML Systems Engineer building document intelligence and data-integration systems for logistics and supply chain workflows. I design systems that combine model-based document extraction with deterministic validation rules to stage verified, ERP-ready records.
 
-* **Core Competencies:** Multimodal document intelligence, deterministic mathematical validation, low-latency microservice architectures, and zero-disruption enterprise database staging.
-* **Production Runtimes:** Containerized FastAPI services, C# / .NET 8 client runtimes, NVIDIA TensorRT, ONNX Runtime, and Microsoft SQL Server 2022 staging buffers.
-* **Statutory Status for Germany:** Anabin-verified 5-year Integrated Master's / M.Tech in Computer Science & AI (**H+ / Consecutive Master Equivalence**), fully qualifying for the **EU Blue Card (§ 18g AufenthG)** and the **Accelerated Fast-Track Skilled Worker Procedure (§ 81a AufenthG)** with zero HR friction.
-
----
-
-## 🛠️ Flagship Production System
-
-### 🚢 [Redline-Gateway // Enterprise Shipping Document Ingestion & Customs Compliance Gateway](https://github.com/AllenFletcherAI/Redline-Gateway)
-
-> **Repository Description:**  
-> *Automated shipping document ingestion and customs compliance validation gateway for Red Line Spedition and mw1group.*
-
-* **Live Interactive Application:** [https://redline-gateway.onrender.com](https://redline-gateway.onrender.com)
-* **Target Environment:** mw1group / Red Line Intern. Spedition GmbH · C# / ASP.NET · Microsoft SQL Server 2022
-* **Architecture:** Decoupled dual-engine architecture combining multimodal vision parsing with strict deterministic mathematical rules for international maritime, air, and road freight documentation.
-
-#### Key Capabilities & Technical Highlights:
-* **Automated 3-Way Dossier Reconciliation:** Sub-2-second cross-audit across the core freight triad (Ocean Bill of Lading, Commercial Invoice, and Packing List), matching container identifiers, declared gross/net weights, packages, customs values, and Incoterms.
-* **Deterministic Business Rule Engine:** Algorithmic verification of ISO 6346 Modulo-11 container check digits (preventing terminal gate-in rejections), Tara weight variance checks against the German 50 kg tolerance threshold, and automatic Demurrage & Detention risk calculations (€150–€350/day per container).
-* **Statutory ADSp 2017 Claim Generation:** Instantly compiles a legally formatted Speditions-Reklamationsmemo preserving carrier recourse rights under § 412 HGB within strict pre-arrival deadlines.
-* **Decoupled MS-SQL Staging Pattern:** Eliminates schema migration risk on production ERP databases by streaming validated, ANSI-escaped records directly into isolated staging tables (`[dbo].[myscm_Staging_Shipments]` & `[dbo].[myscm_Reconciliation_Ledger]`).
-* **Enterprise .NET 8 / C# Client Library:** Production-grade `RedLineGatewayClient.cs` providing async, zero-copy `HttpClient` streaming for immediate drop-in integration into existing C# / ASP.NET dispatch backends.
-* **GoBD & German Compliance Governance:** Cryptographic SHA-256 hash chaining on all ingested records ensuring an immutable, tamper-evident audit trail satisfying German tax & trade regulations (§§ 146, 147 AO / GoBD), with 100% German/EU data sovereignty (Frankfurt am Main) and zero model retention.
-* **Stack:** Python 3.11, FastAPI, Google GenAI Multimodal Vision, Microsoft SQL Server (T-SQL), C# / .NET 8, Docker, Tailwind CSS, Render (Frankfurt EU-Central).
+* **Core Focus:** Multimodal document extraction, deterministic business rule validation (ISO container checksums, mass conservation, Incoterms), and decoupled database staging.
+* **Architecture Pattern:** Decoupling stochastic model outputs from enterprise databases through an explicit verification barrier—preventing hallucinations from reaching operational systems.
+* **Core Stack:** Python 3.11, FastAPI, Pydantic v2, Microsoft SQL Server (T-SQL Staging), C# / .NET 8 client integrations, and Docker.
+* **Mobility & Location:** Relocating to Germany. Holds an Anabin-verified 5-year Integrated Master's / M.Tech in Computer Science & AI (H+ / Master equivalence), eligible for the EU Blue Card (§ 18g AufenthG) route.
 
 ---
 
-## 🌐 Freight Logistics & Customs Domain Depth
+## 🛠️ Featured Systems & Reference Architectures
+
+A series of deployed reference systems demonstrating a repeatable pattern: extracting messy transport documents, validating domain-specific business rules, and safely staging structured data for enterprise systems.
+
+### 🚢 1. [Redline-Gateway // Shipping Document Ingestion & Customs Validation](https://github.com/AllenFletcherAI/Redline-Gateway)
+
+> **Status:** Deployed portfolio system demonstrating document extraction, deterministic reconciliation, and ERP-safe staging for freight workflows.  
+> **Live Interactive Demo:** [https://redline-gateway.onrender.com](https://redline-gateway.onrender.com)  
+> **Workflow Model:** International ocean/air freight operations modeled on European forwarder workflows (Red Line Spedition / mw1group).
+
+* **Deterministic Rule Engine:** Validates ISO 6346 Modulo-11 container check digits to catch gate-in rejections, verifies gross vs. net weight consistency under § 412 HGB, and checks Incoterms 2020 syntax.
+* **3-Way Dossier Cross-Audit:** Reconciles discrepancies across the freight triad (Ocean Bill of Lading, Commercial Invoice, and Packing List) and flags potential demurrage liability (€150–€350/day per container).
+* **Decoupled MS-SQL Staging:** Emits parameterized T-SQL statements into isolated staging tables (`[dbo].[myscm_Staging_Shipments]`), protecting production ERP schemas from direct unvalidated writes.
+* **Audit Trail & Integrity:** Implements SHA-256 cryptographic hashing on all processed payloads to maintain an immutable record-keeping trail aligned with GoBD principles (§§ 146, 147 AO).
+* **Integration Client:** Includes an asynchronous C# / .NET 8 client (`RedLineGatewayClient.cs`) with typed responses.
+
+---
+
+### 📦 2. [S-Group Gateway // Seaport Ingestion & Fleet Telematics Gateway](https://github.com/AllenFletcherAI/S-Group-Gateway)
+
+> **Status:** Reference architecture for port-to-inland corridor operations (Hamburg Seaport Hub).  
+> **Focus:** Multi-modal freight document intake, BALM § 34 StVZO axle-load validation, and German customs pre-clearance.
+
+* **Feeder Fleet Dispatch & Capacity Engine:** Deterministically enforces legal German road transport limits (34 Europallet / 40-tonne limits) before scheduling dispatch.
+* **Corridor Telematics & Privacy:** Manages sovereign transit waypoints along the A7/A5 German logistics artery with automated GDPR-compliant telematics retention routines.
+* **Customs Pre-Clearance:** Generates validated electronic summaries ready for German ATLAS 9.1 processing.
+
+---
+
+### 📑 3. Additional Domain Gateways
+
+* **[Kroop-Gateway](https://github.com/AllenFletcherAI/Kroop-Gateway):** Air & road freight intake pipeline verifying IATA AWB air waybill check digits, CMR consignment notes, and automated tariff code (HS/TARIC) validation.
+* **[Michl-Gateway](https://github.com/AllenFletcherAI/Michl-Gateway):** Cross-border overland transport document validator with dual-currency handling and consignment weight discrepancy detection.
+* **[Oceanwide-Gateway](https://github.com/AllenFletcherAI/Oceanwide-Gateway):** Intermodal container gateway managing EDI-to-JSON translation, container seal integrity verification, and terminal gate-in audits.
+
+---
+
+## 🌐 Logistics Domain Knowledge
 
 ```text
  ┌────────────────────────────────────────────────────────────────────────────────────────┐
- │                      ENTERPRISE FREIGHT DOMAIN COMPETENCIES                            │
+ │                      FREIGHT & CUSTOMS DOMAIN COMPETENCIES                             │
  ├─────────────────────────┬──────────────────────────────────────────────────────────────┤
  │ Freight Modalities      │ Ocean (FCL/LCL, Master/House B/L) · Air (IATA AWB) · Road CMR│
- │ Customs & Regulation    │ German ATLAS 9.1 IT Procedures · HS / Zolltarif · ISO 4217  │
+ │ Customs & Regulation    │ German ATLAS 9.1 IT procedures · HS / TARIC tariff codes     │
  │ Trade & Legal Rules     │ ICC Incoterms 2020 (CIF, FOB, DAP, DDP) · ADSp 2017 · § 412  │
- │ Compliance & Auditing   │ GoBD (§§ 146, 147 AO) SHA-256 Hash Ledgers · GDPR / DSGVO   │
- │ Target Integration      │ myscm · SAP TM · CargoWise · MS-SQL 2022 · WinSped · AS/400  │
+ │ Compliance Concepts     │ GoBD-aligned immutable SHA-256 ledgers · GDPR data retention │
+ │ Target Integration      │ MS-SQL Server Staging · SAP TM / ERP API staging patterns    │
  └─────────────────────────┴──────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## ⚙️ Technical Architecture & Core Stack
+## ⚙️ Core Technical Stack
 
 ```text
  ┌────────────────────────────────────────────────────────────────────────────────────────┐
- │                              PRODUCTION SYSTEMS STACK                                  │
+ │                               CORE TECHNICAL STACK                                     │
  ├─────────────────────────┬──────────────────────────────────────────────────────────────┤
- │ Multimodal Vision & ML  │ Google GenAI Vision · PyTorch · Hugging Face · OpenCV · PyPDF│
- │ Backend & Serving       │ FastAPI · Python 3.11 · C# / .NET 8 · Docker · Redis · Celery│
- │ Databases & Staging     │ Microsoft SQL Server 2022 (T-SQL) · PostgreSQL · SQLite      │
- │ Enterprise Protocols    │ RESTful APIs · Webhooks · Multipart Streaming · JSON Schema  │
- │ Runtime & Acceleration  │ NVIDIA TensorRT · ONNX Runtime · Triton Inference Server     │
- │ Cloud & DevOps          │ Render (Frankfurt EU-Central) · AWS (S3, Lambda) · GitHub CI │
+ │ Backend & APIs          │ Python 3.11 · FastAPI · Pydantic v2 · Uvicorn · REST APIs   │
+ │ Document & Vision AI    │ Google Gemini Vision API · PyPDF · Pillow · Structured OCR   │
+ │ Integration & Client    │ C# / .NET 8 · HTTP Client Libraries · JSON Schema Validation │
+ │ Data & Persistence      │ Microsoft SQL Server (T-SQL Staging) · PostgreSQL · SQLite   │
+ │ Infrastructure          │ Docker · Render (Frankfurt EU-Central) · Linux containers    │
  └─────────────────────────┴──────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🏛️ Statutory Status & German Work Authorization
+## 🏛️ Academic Background & Work Authorization
 
 * **Academic Degree:** 5-Year Integrated Master of Technology (M.Tech) in Computer Science & Engineering (Specialization: Artificial Intelligence & Machine Learning).
-* **Anabin Database Status:** Institution rated **H+** (highest institutional recognition level in Germany); degree rated **Entspricht / Gleichwertig** to a German University Master's degree.
-* **Visa Eligibility:** Directly qualifies for the **EU Blue Card (§ 18g AufenthG)** under the STEM / IT specialist shortage category, as well as the **Fast-Track Skilled Worker Procedure (§ 81a AufenthG)**.
-* **Pre-Cleared Dossier:** Complete bureaucratic package (*Der Behörden-Ordner*) including verified transcripts, Anabin equivalency printouts, pre-filled § 81a application forms, and fee waiver declarations assembled for friction-free employer onboarding.
+* **Anabin Status:** Institution recognized as **H+**; degree evaluated as equivalent to a German university Master's degree.
+* **Relocation & Visa:** Relocating to Germany. Eligible for the **EU Blue Card (§ 18g AufenthG)** under the STEM / IT specialist shortage category.
